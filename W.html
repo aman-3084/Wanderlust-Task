@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wanderlust — Tours & Travels</title>
+  <meta name="description" content="Wanderlust — Himalayan trips, Manali, Shimla, Uttarakhand. Explore packages, testimonials, and contact us." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff;
+      --muted:#6b7280;
+      --accent:#059669; /* emerald-600 */
+      --accent-dark:#047857;
+      --glass: rgba(255,255,255,0.6);
+      --card-shadow: 0 8px 30px rgba(14, 22, 34, 0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#f6f9f8 0%, #ffffff 100%);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* NAV - adjusted to keep items on single row */
+    .nav {
+      position:fixed;
+      top:0; left:0; right:0;
+      z-index:1200;
+      display:flex; align-items:center; justify-content:center;
+      backdrop-filter: blur(6px);
+      transition: all .28s ease;
+    }
+    .nav-inner{
+      width:100%;
+      max-width:1200px;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 20px;
+      gap:12px;
+      /* prevent wrapping so Book Now stays on same row */
+      flex-wrap:nowrap;
+    }
+    .brand{
+      display:flex; gap:12px; align-items:center;
+      font-weight:800; font-size:20px; color:var(--accent-dark);
+      text-decoration:none;
+      flex-shrink:0;
+    }
+    .brand svg{height:36px;width:36px}
+    /* group containing navigation + actions; prevents wrapping of CTA */
+    .nav-right{
+      display:flex; gap:12px; align-items:center;
+      min-width:0; /* allow children to flex correctly */
+    }
+    .nav-links{
+      display:flex; gap:18px; align-items:center;
+      flex:1 1 auto;
+      min-width:0; /* allow truncation instead of wrap */
+      justify-content:center;
+    }
+    .nav-links button{
+      background:transparent;border:0;padding:8px 10px;font-weight:600;color:var(--muted);
+      cursor:pointer;border-radius:8px;
+      white-space:nowrap;
+    }
+    .nav-links button:hover{color:var(--accent)}
+    .cta{
+      background:var(--accent); color:#fff; padding:10px 16px;border-radius:999px;font-weight:700;
+      box-shadow: 0 6px 16px rgba(5,150,105,0.18); border:0; cursor:pointer;
+      flex-shrink:0; /* never let CTA shrink or wrap */
+    }
+    .hamburger{display:none;border:0;background:transparent;cursor:pointer; flex-shrink:0;}
+
+    /* HERO */
+    .hero{
+      height:92vh;
+      min-height:640px;
+      display:flex; align-items:center; justify-content:center;
+      position:relative; overflow:hidden;
+    }
+    .hero-bg{
+      position:absolute; inset:0;
+      background-image: url("https://images.pexels.com/photos/1365425/pexels-photo-1365425.jpeg?auto=compress&cs=tinysrgb&w=1920");
+      background-size:cover; background-position:center; filter:contrast(.95) saturate(.95);
+      transform:scale(1.02);
+    }
+    .overlay{
+      position:absolute; inset:0;
+      background: linear-gradient(90deg, rgba(1,6,10,0.68) 0%, rgba(1,6,10,0.35) 60%);
+    }
+    .hero-inner{
+      position:relative; z-index:2; max-width:1100px; padding:48px 24px; color:#fff; text-align:center;
+    }
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      font-weight:700; background:rgba(255,255,255,0.06); padding:8px 14px;border-radius:999px;
+      margin-bottom:18px; font-size:14px;
+    }
+    .kicker svg{height:20px;width:20px; color:var(--accent)}
+    .hero h1{font-size:48px; margin:6px 0 12px; line-height:1.02; font-weight:800}
+    @media(min-width:900px){ .hero h1{font-size:68px} }
+    .hero p{font-size:18px; color:rgba(255,255,255,0.92); margin:0 auto 22px; max-width:780px}
+    .hero .actions{display:flex; gap:14px; justify-content:center; margin-top:20px; flex-wrap:wrap}
+    .btn {
+      display:inline-flex; align-items:center; gap:10px; padding:14px 20px; border-radius:999px; border:0; cursor:pointer;
+      font-weight:700; transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .btn-primary{background:var(--accent); color:#fff; box-shadow: 0 10px 30px rgba(5,150,105,0.18)}
+    .btn-ghost{background:rgba(255,255,255,0.95); color:#0f172a}
+    .btn-primary:hover{transform:translateY(-3px); box-shadow: 0 18px 40px rgba(5,150,105,0.18)}
+    .btn-ghost:hover{transform:translateY(-3px)}
+
+    /* PACKAGES */
+    .section{padding:84px 20px}
+    .container{max-width:1200px; margin:0 auto}
+    .section-head{display:flex; flex-direction:column; align-items:center; margin-bottom:28px}
+    .section-head h2{font-size:32px; margin:0 0 8px}
+    .section-head p{color:var(--muted); margin:0}
+
+    .grid{
+      display:grid;
+      gap:20px;
+    }
+    @media(min-width:760px){ .grid.cols-3{grid-template-columns:repeat(3,1fr)} .grid.cols-2{grid-template-columns:repeat(2,1fr)} }
+    .card{
+      background:#fff; border-radius:18px; overflow:hidden; box-shadow:var(--card-shadow);
+      display:flex; flex-direction:column;
+      transition: transform .28s ease, box-shadow .28s ease;
+    }
+    .card:hover{transform:translateY(-8px); box-shadow: 0 26px 60px rgba(14,22,34,0.12)}
+    .card .media{height:220px; background-size:cover; background-position:center; position:relative}
+    .price-badge{position:absolute; top:14px; right:14px; background:var(--accent); color:#fff; padding:10px 12px; border-radius:999px;font-weight:800}
+    .card .body{padding:18px; display:flex; flex-direction:column; gap:10px; flex:1}
+    .meta{display:flex; gap:12px; color:var(--muted); font-size:13px; align-items:center}
+    .tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+    .tag{background:#f0fdf4; color:var(--accent); padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
+
+    /* FEATURES */
+    .features{display:grid; gap:16px}
+    .feature-card{background:linear-gradient(180deg,#ffffff 0%, #f7fffb 100%); padding:20px; border-radius:12px; text-align:center; box-shadow:0 6px 20px rgba(10,20,20,0.04)}
+    .icon-circle{width:64px;height:64px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px;background:linear-gradient(180deg,#ecfdf5,#d1fae5)}
+    .icon-circle svg{height:28px;width:28px;color:var(--accent)}
+    .feature-card h3{margin:0 0 8px}
+
+    /* TESTIMONIALS */
+    .testi-wrap{display:flex; gap:14px; align-items:center; justify-content:center; margin-top:18px}
+    .testi{max-width:900px; margin:0 auto; display:flex; gap:18px; align-items:center}
+    .testi-card{background:#fff; padding:20px; border-radius:12px; box-shadow:var(--card-shadow); flex:1}
+    .stars{color:#fbbf24; display:inline-flex; gap:6px; margin-bottom:8px}
+
+    /* CONTACT */
+    .contact-grid{display:grid; gap:18px}
+    @media(min-width:900px){ .contact-grid{grid-template-columns: 1fr 420px} }
+    .contact-card{background:linear-gradient(180deg,#0f172a 0%, #071022 100%); color:#fff; padding:22px; border-radius:14px}
+    .form-card{background:#f8fafc; padding:20px; border-radius:14px}
+    .input{width:100%; padding:12px 14px; border-radius:10px; border:1px solid #e6eef2; font-size:15px}
+    .textarea{min-height:120px; resize:vertical}
+    .muted{color:var(--muted); font-size:14px}
+
+    /* FOOTER */
+    footer{padding:28px 20px; text-align:center; color:var(--muted)}
+    footer .brand{color:var(--accent-dark)}
+
+    /* small screens */
+    @media(max-width:860px){
+      .nav-links{display:none}
+      .hamburger{display:block}
+      .hero{min-height:720px}
+      .hero h1{font-size:36px}
+      .hero p{font-size:16px}
+      /* ensure .nav-right keeps CTA and hamburger inline */
+      .nav-right{gap:8px}
+    }
+
+    /* small animations */
+    .fade-up{ animation: fadeUp .7s ease both; }
+    @keyframes fadeUp{ from{opacity:0; transform: translateY(10px)} to{opacity:1; transform:none} }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="nav" id="siteNav" aria-hidden="false">
+    <div class="nav-inner">
+      <a class="brand" href="#home" onclick="scrollToSection('home')">
+        <!-- simple mountain SVG -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M2 20h20L12 4 2 20z" fill="currentColor" style="color:var(--accent)"/>
+          <path d="M8 16l4-6 4 6H8z" fill="#fff" opacity="0.15"/>
+        </svg>
+        Wanderlust
+      </a>
+
+      <div class="nav-right">
+        <nav>
+          <div class="nav-links" role="navigation" aria-label="Main Navigation">
+            <button onclick="scrollToSection('home')">Home</button>
+            <button onclick="scrollToSection('packages')">Packages</button>
+            <button onclick="scrollToSection('features')">Features</button>
+            <button onclick="scrollToSection('testimonials')">Testimonials</button>
+            <button onclick="scrollToSection('contact')">Contact</button>
+          </div>
+        </nav>
+
+        <button class="cta" onclick="scrollToSection('contact')">Book Now</button>
+
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMenu()">
+          <svg id="hamIcon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" style="display:none; position:fixed; z-index:999; inset:64px 12px auto 12px; background:#fff; border-radius:12px; box-shadow:0 10px 40px rgba(2,6,23,0.16); padding:16px">
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button onclick="scrollToSection('home'); toggleMenu()" style="text-align:left; padding:10px; border-radius:8px; border:0; background:transparent; font-weight:700">Home</button>
+      <button onclick="scrollToSection('packages'); toggleMenu()" style="text-align:left; padding:10px; border-radius:8px; border:0; background:transparent; font-weight:700">Packages</button>
+      <button onclick="scrollToSection('features'); toggleMenu()" style="text-align:left; padding:10px; border-radius:8px; border:0; background:transparent; font-weight:700">Features</button>
+      <button onclick="scrollToSection('testimonials'); toggleMenu()" style="text-align:left; padding:10px; border-radius:8px; border:0; background:transparent; font-weight:700">Testimonials</button>
+      <button onclick="scrollToSection('contact'); toggleMenu()" style="text-align:left; padding:10px; border-radius:8px; border:0; background:transparent; font-weight:700">Contact</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <main>
+    <section id="home" class="hero" aria-label="Explore the Himalayas">
+      <div class="hero-bg" role="img" aria-hidden="true"></div>
+      <div class="overlay" aria-hidden="true"></div>
+      <div class="hero-inner fade-up">
+        <div class="kicker"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l3 7h7l-5.8 4.4L20 22l-8-5-8 5 1.8-8.6L0 9h7l3-7z" fill="currentColor" /></svg> Curated Himalayan Trips</div>
+        <h1>Explore the Himalayas — Manali, Shimla & Uttarakhand</h1>
+        <p>Handpicked itineraries, local guides and safe travel. Adventure, culture and relaxation — all in one trip.</p>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="scrollToSection('packages')">Explore Packages</button>
+          <button class="btn btn-ghost" onclick="scrollToSection('contact')">Get Started</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section id="packages" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Popular Packages</h2>
+          <p>Handpicked destinations for unforgettable experiences</p>
+        </div>
+
+        <div class="grid cols-3" id="packagesGrid">
+          <!-- card 1 -->
+          <article class="card">
+            <div class="media" style="background-image:url('https://images.pexels.com/photos/3601425/pexels-photo-3601425.jpeg?auto=compress&cs=tinysrgb&w=1600');">
+              <div class="price-badge">₹15,999</div>
+            </div>
+            <div class="body">
+              <h3>Manali Adventure</h3>
+              <div class="meta"><span style="display:inline-flex;align-items:center">📍 Manali, HP</span><span style="margin-left:auto">5D · 4N</span></div>
+              <p class="muted">Solang Valley • Rohtang Pass • Hadimba Temple • River Rafting</p>
+              <div style="margin-top:auto">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+                  <div style="display:flex;gap:8px;align-items:center"><strong>4.8</strong><span class="muted">(324 reviews)</span></div>
+                  <button class="btn btn-primary" onclick="scrollToSection('contact')">Book Now</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- card 2 -->
+          <article class="card">
+            <div class="media" style="background-image:url('https://images.pexels.com/photos/962464/pexels-photo-962464.jpeg?auto=compress&cs=tinysrgb&w=1600');">
+              <div class="price-badge">₹18,999</div>
+            </div>
+            <div class="body">
+              <h3>Shimla & Kullu Valley</h3>
+              <div class="meta"><span>📍 Himachal</span><span style="margin-left:auto">6D · 5N</span></div>
+              <p class="muted">Mall Road • Kufri • Kullu Valley • Manikaran</p>
+              <div style="margin-top:auto">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+                  <div style="display:flex;gap:8px;align-items:center"><strong>4.9</strong><span class="muted">(456 reviews)</span></div>
+                  <button class="btn btn-primary" onclick="scrollToSection('contact')">Book Now</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- card 3 -->
+          <article class="card">
+            <div class="media" style="background-image:url('https://images.pexels.com/photos/3593922/pexels-photo-3593922.jpeg?auto=compress&cs=tinysrgb&w=1600');">
+              <div class="price-badge">₹22,999</div>
+            </div>
+            <div class="body">
+              <h3>Uttarakhand Spiritual Tour</h3>
+              <div class="meta"><span>📍 Uttarakhand</span><span style="margin-left:auto">7D · 6N</span></div>
+              <p class="muted">Rishikesh • Haridwar • Mussoorie • Nainital</p>
+              <div style="margin-top:auto">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+                  <div style="display:flex;gap:8px;align-items:center"><strong>4.7</strong><span class="muted">(289 reviews)</span></div>
+                  <button class="btn btn-primary" onclick="scrollToSection('contact')">Book Now</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section" style="background:linear-gradient(180deg,#f8fffb,#ffffff)">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why Choose Wanderlust?</h2>
+          <p>Experience the difference with our premium services</p>
+        </div>
+
+        <div class="grid cols-3" style="align-items:stretch">
+          <div class="feature-card">
+            <div class="icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2l3 7h7l-5.8 4.4L20 22l-8-5-8 5 1.8-8.6L0 9h7l3-7z" fill="currentColor"/></svg>
+            </div>
+            <h3>Best Prices</h3>
+            <p class="muted">Competitive pricing with no hidden costs.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2a9 9 0 100 18 9 9 0 000-18z" fill="currentColor"/></svg>
+            </div>
+            <h3>Expert Guides</h3>
+            <p class="muted">Local, experienced guides to enrich your journey.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="icon-circle" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 1l3 6h6l-5 4 2 9-7-5-7 5 2-9-5-4h6l3-6z" fill="currentColor"/></svg>
+            </div>
+            <h3>Safe Travel</h3>
+            <p class="muted">Comprehensive safety measures & insurance options.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>What Our Travelers Say</h2>
+          <p>Real experiences from real travelers</p>
+        </div>
+
+        <div class="testi-wrap">
+          <div style="width:100%; max-width:980px;">
+            <div id="testimonialsCarousel" class="testi">
+              <!-- testimonials are injected by JS -->
+            </div>
+            <div style="display:flex; justify-content:center; gap:8px; margin-top:12px">
+              <button class="btn" onclick="prevTesti()">◀</button>
+              <button class="btn" onclick="nextTesti()">▶</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section" style="padding-bottom:120px">
+      <div class="container">
+        <div class="section-head">
+          <h2>Get In Touch</h2>
+          <p>Ready to start your adventure? Contact us today and let's plan your perfect Himalayan getaway!</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3 style="margin-top:0">Contact Info</h3>
+            <p class="muted">We reply within 24 hours. For urgent bookings use the phone numbers.</p>
+            <div style="margin-top:18px; display:grid; gap:14px">
+              <div style="display:flex; gap:12px; align-items:center">
+                <div style="width:44px;height:44px;background:rgba(255,255,255,0.06);border-radius:10px;display:flex;align-items:center;justify-content:center">📞</div>
+                <div>
+                  <div style="font-weight:700">Phone</div>
+                  <div class="muted">+91 98765 43210 • +91 87654 32109</div>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:12px; align-items:center">
+                <div style="width:44px;height:44px;background:rgba(255,255,255,0.06);border-radius:10px;display:flex;align-items:center;justify-content:center">✉️</div>
+                <div>
+                  <div style="font-weight:700">Email</div>
+                  <div class="muted">info@wanderlust.com</div>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:12px; align-items:center">
+                <div style="width:44px;height:44px;background:rgba(255,255,255,0.06);border-radius:10px;display:flex;align-items:center;justify-content:center">📍</div>
+                <div>
+                  <div style="font-weight:700">Office</div>
+                  <div class="muted">123 Travel Street, New Delhi, India</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card" aria-label="Contact form">
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+              <div style="display:grid; gap:12px">
+                <input class="input" id="name" placeholder="Full name" required />
+                <input class="input" id="email" type="email" placeholder="Email address" required />
+                <input class="input" id="phone" placeholder="Phone (optional)" />
+                <textarea class="input textarea" id="message" placeholder="Tell us about your travel plans..." required></textarea>
+                <div style="display:flex; gap:10px; align-items:center">
+                  <button type="submit" class="btn btn-primary" style="flex:1">Send Message</button>
+                  <button type="button" class="btn" onclick="fillSample()">Sample</button>
+                </div>
+                <div id="formStatus" class="muted" aria-live="polite"></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:18px">
+        <div class="brand" style="font-weight:800">Wanderlust</div>
+        <div class="muted">© 2024 Wanderlust Tours & Travels. All rights reserved.</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // ---------- simple UI interactions ----------
+    const mobileMenu = document.getElementById('mobileMenu');
+    const hamburger = document.getElementById('hamburger');
+    let menuOpen = false;
+    function toggleMenu(){
+      menuOpen = !menuOpen;
+      mobileMenu.style.display = menuOpen ? 'block' : 'none';
+      const icon = document.getElementById('hamIcon');
+      if(menuOpen){
+        icon.innerHTML = '<path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="1.6"/>';
+      }else{
+        icon.innerHTML = '<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6"/>';
+      }
+    }
+
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(!el) return;
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    // change nav background on scroll
+    const navEl = document.getElementById('siteNav');
+    window.addEventListener('scroll', ()=> {
+      if(window.scrollY > 36){
+        navEl.style.background = 'linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7))';
+        navEl.style.boxShadow = '0 6px 30px rgba(2,6,23,0.08)';
+      } else {
+        navEl.style.background = 'transparent';
+        navEl.style.boxShadow = 'none';
+      }
+    });
+
+    // ---------- testimonials carousel (lightweight) ----------
+    const testimonials = [
+      {
+        name: "Priya Sharma",
+        location: "Mumbai",
+        rating: 5,
+        text: "Amazing experience! The Manali trip was perfectly organized. The views were breathtaking and the service was exceptional.",
+        image: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=200"
+      },
+      {
+        name: "Rahul Verma",
+        location: "Delhi",
+        rating: 5,
+        text: "Wanderlust made our Uttarakhand tour memorable. Professional guides, comfortable stays, and wonderful destinations.",
+        image: "https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=200"
+      },
+      {
+        name: "Anjali Patel",
+        location: "Bangalore",
+        rating: 5,
+        text: "Best travel company ever! The Shimla-Kullu package exceeded all expectations. Highly recommended!",
+        image: "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=200"
+      }
+    ];
+
+    let testiIndex = 0;
+    const testiRoot = document.getElementById('testimonialsCarousel');
+
+    function renderTestimonial(i){
+      const t = testimonials[i];
+      testiRoot.innerHTML = `
+        <div class="testi-card" style="display:flex;gap:16px;align-items:center">
+          <img src="${t.image}" alt="${t.name}" style="height:86px;width:86px;border-radius:12px;object-fit:cover;flex-shrink:0" />
+          <div>
+            <div class="stars">${'★'.repeat(t.rating)}${'☆'.repeat(5-t.rating)}</div>
+            <p style="margin:8px 0 12px;font-weight:600">"${t.text}"</p>
+            <div style="display:flex;gap:10px;align-items:center"><strong>${t.name}</strong><span class="muted">• ${t.location}</span></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function nextTesti(){
+      testiIndex = (testiIndex + 1) % testimonials.length;
+      renderTestimonial(testiIndex);
+    }
+    function prevTesti(){
+      testiIndex = (testiIndex - 1 + testimonials.length) % testimonials.length;
+      renderTestimonial(testiIndex);
+    }
+    // auto-play
+    setInterval(()=> nextTesti(), 6000);
+
+    // initial render
+    renderTestimonial(0);
+
+    // ---------- contact form (simulated) ----------
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('formStatus');
+
+      // simple validation
+      if(!name || !email || !message){
+        status.textContent = 'Please fill in required fields.';
+        return;
+      }
+
+      status.textContent = 'Sending...';
+
+      // Simulate network request (replace this with real API call)
+      setTimeout(()=>{
+        status.textContent = '';
+        // show a success modal-like notification
+        showToast('Thanks! We received your message. We will contact you shortly.');
+        document.getElementById('contactForm').reset();
+      }, 1000);
+    }
+
+    // small toast
+    function showToast(text){
+      const t = document.createElement('div');
+      t.textContent = text;
+      t.style.position = 'fixed';
+      t.style.left = '50%';
+      t.style.transform = 'translateX(-50%)';
+      t.style.bottom = '36px';
+      t.style.background = 'linear-gradient(90deg,var(--accent),var(--accent-dark))';
+      t.style.color = '#fff';
+      t.style.padding = '12px 18px';
+      t.style.borderRadius = '12px';
+      t.style.boxShadow = '0 10px 30px rgba(2,6,23,0.16)';
+      t.style.zIndex = 9999;
+      document.body.appendChild(t);
+      setTimeout(()=> t.style.opacity = '0.0', 2600);
+      setTimeout(()=> document.body.removeChild(t), 3200);
+    }
+
+    function fillSample(){
+      document.getElementById('name').value = 'Aman Pal';
+      document.getElementById('email').value = 'aman@example.com';
+      document.getElementById('phone').value = '+91 98765 43210';
+      document.getElementById('message').value = 'Hi Wanderlust team, I want a 5-day Manali adventure for 4 people in March. Please send itinerary and price.';
+    }
+
+    // small accessibility: close mobile menu on resize
+    window.addEventListener('resize', ()=> {
+      if(window.innerWidth > 860 && menuOpen){
+        menuOpen = false; mobileMenu.style.display = 'none';
+        document.getElementById('hamIcon').innerHTML = '<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6"/>';
+      }
+    });
+  </script>
+</body>
+</html>
